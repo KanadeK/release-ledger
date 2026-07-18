@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-release/
+coverage/
+.vite/
+.nyc_output/
+.env
+.env.*
+!.env.example
+*.log
+tmp/
+temp/
+reports/
+examples/output/
+package.tgz

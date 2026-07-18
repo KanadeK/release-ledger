@@ -1,0 +1,56 @@
+{
+  "name": "release-ledger",
+  "version": "0.1.0",
+  "description": "Multi-view release ledger for commits, PRs, migrations, licenses, and SBOM changes.",
+  "type": "module",
+  "bin": {
+    "release-ledger": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "format:check": "node scripts/format_check.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit tests/integration",
+    "test:coverage": "vitest run --coverage tests/unit tests/integration",
+    "test:e2e": "vitest run tests/e2e",
+    "build": "node scripts/clean_build.mjs && tsc -p tsconfig.build.json && node scripts/build_site.mjs",
+    "demo": "node scripts/demo.mjs",
+    "package": "node scripts/package_release.mjs",
+    "verify": "node scripts/verify.mjs",
+    "release-check": "node scripts/release_check.mjs"
+  },
+  "keywords": [
+    "release-notes",
+    "changelog",
+    "sbom",
+    "developer-tools",
+    "typescript"
+  ],
+  "author": "KanadeK",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.0",
+    "handlebars": "^4.7.8",
+    "simple-git": "^3.28.0",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.15",
+    "@vitest/coverage-v8": "^3.2.4",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "jszip": "^3.10.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
