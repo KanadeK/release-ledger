@@ -37,7 +37,7 @@
   "author": "KanadeK",
   "license": "MIT",
   "dependencies": {
-    "commander": "^14.0.0",
+    "commander": "^15.0.0",
     "handlebars": "^4.7.8",
     "simple-git": "^3.28.0",
     "zod": "^4.0.5"
