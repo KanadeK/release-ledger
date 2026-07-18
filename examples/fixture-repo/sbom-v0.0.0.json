@@ -1,0 +1,9 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "components": [
+    { "type": "library", "name": "commander", "version": "13.1.0", "licenses": [{ "license": { "id": "MIT" } }] },
+    { "type": "library", "name": "legacy-parser", "version": "1.0.0", "licenses": [{ "license": { "id": "Apache-2.0" } }] },
+    { "type": "library", "name": "handlebars", "version": "4.7.7", "licenses": [{ "license": { "id": "MIT" } }] }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  { "number": 1, "title": "Ledger import endpoint", "url": "https://example.invalid/pr/1", "author": "fixture-maintainer", "labels": ["feature"] },
+  { "number": 2, "title": "Empty range validation", "url": "https://example.invalid/pr/2", "author": "fixture-maintainer", "labels": ["bug"] },
+  { "number": 3, "title": "Migration manifest rename", "url": "https://example.invalid/pr/3", "author": "fixture-maintainer", "labels": ["breaking"] },
+  { "number": 4, "title": "Product summary cards", "url": "https://example.invalid/pr/4", "author": "fixture-maintainer", "labels": ["product"] },
+  { "number": 5, "title": "License expression normalization", "url": "https://example.invalid/pr/5", "author": "fixture-maintainer", "labels": ["compliance"] },
+  { "number": 6, "title": "Explicit release target", "url": "https://example.invalid/pr/6", "author": "fixture-maintainer", "labels": ["breaking"] },
+  { "number": 7, "title": "Migration note enforcement", "url": "https://example.invalid/pr/7", "author": "fixture-maintainer", "labels": ["breaking", "compliance"] }
+]

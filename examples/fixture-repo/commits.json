@@ -1,0 +1,74 @@
+[
+  {
+    "subject": "chore: initialize service skeleton",
+    "body": "",
+    "file": "service.txt",
+    "content": "service skeleton\n"
+  },
+  {
+    "subject": "feat(api): add ledger import endpoint (#1)",
+    "body": "",
+    "file": "api.txt",
+    "content": "import endpoint\n"
+  },
+  {
+    "subject": "fix(api): reject empty release ranges (#2)",
+    "body": "",
+    "file": "api.txt",
+    "content": "import endpoint\nreject empty release ranges\n"
+  },
+  {
+    "subject": "feat!: rename migration manifest field (#3)",
+    "body": "BREAKING CHANGE: migrationManifest is now migrations.\nMigration: Rename migrationManifest to migrations in release config.",
+    "file": "config.txt",
+    "content": "migrations=[]\n"
+  },
+  {
+    "subject": "docs: document migration handoff",
+    "body": "",
+    "file": "docs.txt",
+    "content": "migration handoff\n"
+  },
+  {
+    "subject": "feat(ui): add product summary cards (#4)",
+    "body": "",
+    "file": "ui.txt",
+    "content": "summary cards\n"
+  },
+  {
+    "subject": "fix(sbom): normalize license expressions (#5)",
+    "body": "",
+    "file": "sbom.txt",
+    "content": "normalize license expressions\n"
+  },
+  {
+    "subject": "feat(cli)!: require explicit release target (#6)",
+    "body": "BREAKING CHANGE: implicit HEAD target was removed.\nMigration: Pass --to HEAD or another release ref explicitly.",
+    "file": "cli.txt",
+    "content": "requires target\n"
+  },
+  {
+    "subject": "test: add release range regression",
+    "body": "",
+    "file": "tests.txt",
+    "content": "release range regression\n"
+  },
+  {
+    "subject": "refactor(core): split audience views",
+    "body": "",
+    "file": "core.txt",
+    "content": "split audience views\n"
+  },
+  {
+    "subject": "feat(compliance)!: fail on missing migration notes (#7)",
+    "body": "BREAKING CHANGE: breaking changes without migration notes now fail.\nMigration: Add a Migration: footer to each breaking commit.",
+    "file": "compliance.txt",
+    "content": "migration notes required\n"
+  },
+  {
+    "subject": "build: prepare v0.1.0 package",
+    "body": "",
+    "file": "package.txt",
+    "content": "package ready\n"
+  }
+]
