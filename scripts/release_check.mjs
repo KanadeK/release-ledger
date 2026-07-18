@@ -35,10 +35,6 @@ function git(...args) {
 }
 
 function run(command, args) {
-  const result = spawnSync(resolveCommand(command), args, { stdio: "inherit" });
+  const result = spawnSync(command, args, { stdio: "inherit", shell: process.platform === "win32" });
   return result.status ?? 1;
-}
-
-function resolveCommand(command) {
-  return process.platform === "win32" && command === "node" ? "node.exe" : command;
 }

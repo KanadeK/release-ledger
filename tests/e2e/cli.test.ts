@@ -42,7 +42,7 @@ describe("CLI E2E", () => {
         "--formats",
         "markdown,json,html"
       ],
-      { encoding: "utf8" }
+      { encoding: "utf8", shell: process.platform === "win32" }
     );
 
     expect(result.status).toBe(0);
@@ -67,7 +67,8 @@ describe("CLI E2E", () => {
     spawnSync("git", ["commit", "-m", "feat!: remove legacy mode", "-m", "BREAKING CHANGE: removed."], { cwd: repo, encoding: "utf8" });
 
     const result = spawnSync(npxCommand(), ["tsx", "src/cli.ts", "generate", "--repo", repo, "--out", path.join(tmp, "out")], {
-      encoding: "utf8"
+      encoding: "utf8",
+      shell: process.platform === "win32"
     });
 
     expect(result.status).toBe(1);
@@ -86,7 +87,7 @@ describe("CLI E2E", () => {
         "--head-sbom",
         "examples/fixture-repo/sbom-v0.1.0.json"
       ],
-      { encoding: "utf8" }
+      { encoding: "utf8", shell: process.platform === "win32" }
     );
 
     expect(result.status).toBe(0);
