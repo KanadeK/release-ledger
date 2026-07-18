@@ -1,9 +1,10 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import JSZip from "jszip";
 
+await rm("dist-release", { recursive: true, force: true });
 await mkdir("dist-release", { recursive: true });
 run("npm", ["run", "build"]);
 run("npm", ["run", "demo"]);
