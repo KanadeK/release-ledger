@@ -53,7 +53,10 @@ async function verifyZip(file) {
 }
 
 function run(command, args) {
-  const result = spawnSync(command, args, { stdio: "inherit", shell: process.platform === "win32" });
+  const result =
+    process.platform === "win32"
+      ? spawnSync("cmd.exe", ["/d", "/s", "/c", [command, ...args].join(" ")], { stdio: "inherit" })
+      : spawnSync(command, args, { stdio: "inherit" });
   if (result.status !== 0) {
     process.exit(result.status ?? 1);
   }

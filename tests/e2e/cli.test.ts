@@ -1,5 +1,5 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
+import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -19,9 +19,7 @@ describe("CLI E2E", () => {
     const repo = await createFixtureRepo(path.join(tmp, "repo"));
     const out = path.join(tmp, "out");
 
-    const result = spawnSync(
-      npxCommand(),
-      [
+    const result = runNpx([
         "tsx",
         "src/cli.ts",
         "generate",
@@ -41,9 +39,7 @@ describe("CLI E2E", () => {
         out,
         "--formats",
         "markdown,json,html"
-      ],
-      { encoding: "utf8", shell: process.platform === "win32" }
-    );
+      ]);
 
     expect(result.status).toBe(0);
     const json = JSON.parse(await readFile(path.join(out, "release-ledger.json"), "utf8"));
@@ -66,19 +62,14 @@ describe("CLI E2E", () => {
     spawnSync("git", ["add", "a.txt"], { cwd: repo, encoding: "utf8" });
     spawnSync("git", ["commit", "-m", "feat!: remove legacy mode", "-m", "BREAKING CHANGE: removed."], { cwd: repo, encoding: "utf8" });
 
-    const result = spawnSync(npxCommand(), ["tsx", "src/cli.ts", "generate", "--repo", repo, "--out", path.join(tmp, "out")], {
-      encoding: "utf8",
-      shell: process.platform === "win32"
-    });
+    const result = runNpx(["tsx", "src/cli.ts", "generate", "--repo", repo, "--out", path.join(tmp, "out")]);
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("missing migration steps");
   });
 
   it("prints deterministic SBOM diff JSON", () => {
-    const result = spawnSync(
-      npxCommand(),
-      [
+    const result = runNpx([
         "tsx",
         "src/cli.ts",
         "sbom-diff",
@@ -86,9 +77,7 @@ describe("CLI E2E", () => {
         "examples/fixture-repo/sbom-v0.0.0.json",
         "--head-sbom",
         "examples/fixture-repo/sbom-v0.1.0.json"
-      ],
-      { encoding: "utf8", shell: process.platform === "win32" }
-    );
+      ]);
 
     expect(result.status).toBe(0);
     const parsed = JSON.parse(result.stdout);
@@ -98,6 +87,9 @@ describe("CLI E2E", () => {
   });
 });
 
-function npxCommand(): string {
-  return process.platform === "win32" ? "npx.cmd" : "npx";
+function runNpx(args: string[]): SpawnSyncReturns<string> {
+  if (process.platform === "win32") {
+    return spawnSync("cmd.exe", ["/d", "/s", "/c", ["npx", ...args].join(" ")], { encoding: "utf8" });
+  }
+  return spawnSync("npx", args, { encoding: "utf8" });
 }
