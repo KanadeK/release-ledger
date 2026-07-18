@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Release Ledger demo output">
+  <rect width="1120" height="620" fill="#f7f9fb"/>
+  <rect x="48" y="42" width="1024" height="536" rx="8" fill="#ffffff" stroke="#d8dee6"/>
+  <text x="88" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1d2329">Release Ledger v0.1.0</text>
+  <text x="88" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#5d6975">9 commits • 3 breaking changes • 1 SBOM additions</text>
+  <text x="88" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f7b6c">Developer View</text>
+  <text x="88" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1d2329">9 commits, 3 breaking changes, 1 fixes</text>
+  <text x="88" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f7b6c">Product View</text>
+  <text x="88" y="342" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1d2329">4 user-visible changes</text>
+  <text x="88" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f7b6c">Compliance View</text>
+  <text x="88" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1d2329">1 SBOM additions, 1 removals, 1 license changes</text>
+  <text x="88" y="510" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a33d1d">Migration checks passed: 3 required steps found.</text>
+</svg>
